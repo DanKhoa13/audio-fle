@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livre de français A1–A2 · Audio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10172e);--ink:light-dark(#141a2e,#eef1fa);--soft:light-dark(#5b6378,#a9b1c7);--band:light-dark(#1f3fbf,#16245e);--red:light-dark(#e2273a,#ff6474);--row:light-dark(#f3f5fb,#18224a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:24px 16px 28px}
+.wrap{max-width:760px;margin:0 auto}
+.book{margin:0;font-weight:700;opacity:.85;font-size:15px}
+.book a{text-decoration:none}
+.book a:hover{text-decoration:underline}
+header h1{margin:6px 0 4px;font-size:clamp(32px,7vw,46px);line-height:1.05;font-weight:800}
+header h1 span{display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.ctrl b{font-size:15px;margin-right:4px}
+.ctrl button{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.ctrl button[aria-pressed=true]{background:#fff;color:#1f3fbf}
+button:focus-visible,audio:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<header><div class="wrap">
+<p class="book" id="crumb">Livre de français A1–A2</p>
+<h1 id="h1">Écouter</h1>
+<div class="ctrl" role="group" aria-label="Vitesse" id="ctrl"><b>Vitesse</b>
+<button type="button" id="v075" data-r="0.75" aria-pressed="false">Lente</button>
+<button type="button" id="v1" data-r="1" aria-pressed="true">Normale</button>
+</div>
+</div></header>
+
+<style>
+main{padding:18px 16px 40px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li{background:var(--row);border-radius:16px;padding:14px 16px 12px;scroll-margin-top:16px}
+.top{display:flex;gap:12px;align-items:baseline}
+.n{flex:none;font-weight:800;color:var(--red);font-size:15px}
+.t{font-weight:800;font-size:17px;line-height:1.3}
+.m{color:var(--soft);font-size:14px;margin:2px 0 8px}
+audio{width:100%;height:44px;display:block}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:10px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.chap a{display:flex;gap:14px;align-items:center;text-decoration:none;min-height:44px}
+.chap .n{font-size:22px;width:2.2em}
+.chap .m{margin:0}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:0 16px 32px}
+</style>
+<main><div class="wrap"><ol id="list"></ol></div></main>
+<footer id="foot">Écoutez et répétez après chaque mot ou chaque phrase.</footer>
+
+<script>
+{
+// Un chapitre = une entrée. Le code QR de chaque chapitre ouvre l'adresse de cette page suivie de #chNN.
+const CH={
+ ch01:{n:1,t:'Premiers contacts',niv:'A1',p:[
+  ['01','Bonjour, au revoir !','Activité 1 · page 1','A1A2_Ch01_P01_Bonjour_au_revoir.mp3',49],
+  ['02','Une journée au lycée','Activité 4 · page 3','A1A2_Ch01_P02_Une_journee_au_lycee.mp3',50],
+  ['03','La politesse','Activité 6 · page 4','A1A2_Ch01_P03_La_politesse.mp3',28],
+  ['04','Les moments de la journée','Activité 9 · page 5','A1A2_Ch01_P04_Les_moments_de_la_journee.mp3',27],
+  ['05','Les nombres de 0 à 20','Activité 12 · page 6','A1A2_Ch01_P05_Les_nombres.mp3',51],
+  ['06','L\u2019alphabet','Activité 14 · page 7','A1A2_Ch01_P06_L_alphabet.mp3',77],
+  ['07','Je ne comprends pas !','Activité 15 · page 7','A1A2_Ch01_P07_Je_ne_comprends_pas.mp3',27],
+  ['08','Au secrétariat du lycée','Activité 18 · page 8','A1A2_Ch01_P08_Au_secretariat_du_lycee.mp3',38],
+  ['09','Au secrétariat','Activité 19 · page 9 · Compréhension de l\u2019oral','A1A2_Ch01_P09_Comprehension_de_l_oral.mp3',110,'2 écoutes']
+ ]}
+};
+const d=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list'),h1=document.getElementById('h1'),crumb=document.getElementById('crumb'),ctrl=document.getElementById('ctrl'),foot=document.getElementById('foot');
+let rate=1;
+try{rate=parseFloat(localStorage.getItem('rate'))||1}catch(e){}
+const btns=[...document.querySelectorAll('.ctrl button')];
+function auds(){return [...document.querySelectorAll('audio')]}
+function setRate(r){rate=r;auds().forEach(a=>{a.playbackRate=r;a.defaultPlaybackRate=r});btns.forEach(b=>b.setAttribute('aria-pressed',String(parseFloat(b.dataset.r)===r)));try{localStorage.setItem('rate',r)}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>setRate(parseFloat(b.dataset.r))));
+document.addEventListener('play',e=>{if(e.target.tagName!=='AUDIO')return;e.target.playbackRate=rate;auds().forEach(o=>{if(o!==e.target)o.pause()})},true);
+function home(){
+ crumb.textContent='Livre de français A1–A2';
+ h1.innerHTML='<span>Écouter</span>les chapitres';
+ ctrl.hidden=true;foot.textContent='Scannez le code QR de votre chapitre ou choisissez-le ici.';
+ list.innerHTML=Object.entries(CH).map(([k,c])=>`<li class="chap"><a href="#${k}"><span class="n">${c.n}</span><span><span class="t">${esc(c.t)}</span><div class="m">Niveau ${c.niv} · ${c.p.length} pistes</div></span></a></li>`).join('');
+ document.title='Livre de français A1–A2 · Audio';
+}
+function chap(k){
+ const c=CH[k];
+ crumb.innerHTML='<a href="#">Livre de français A1–A2</a> · niveau '+c.niv;
+ h1.innerHTML=`<span>Chapitre ${c.n}</span>${esc(c.t)}`;
+ ctrl.hidden=false;foot.textContent='Écoutez et répétez après chaque mot ou chaque phrase.';
+ list.innerHTML=c.p.map(p=>`<li><div class="top"><span class="n">Piste ${p[0]}</span><span class="t">${esc(p[1])}${p[5]?`<span class="tag">${esc(p[5])}</span>`:''}</span></div><div class="m">${esc(p[2])} · ${d(p[4])}</div><audio controls preload="none" src="audio/${k}/${p[3]}"></audio></li>`).join('');
+ document.title='Chapitre '+c.n+' · Audio';
+ setRate(rate);
+}
+function route(){auds().forEach(a=>a.pause());const k=location.hash.slice(1);if(CH[k])chap(k);else home();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
